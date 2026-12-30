@@ -1,218 +1,138 @@
-# machine-learning-energy-calculator
 # Machine Learning Energy and Cost Calculator
 
-A beginner-friendly Python project that measures and compares the execution time, estimated energy consumption, and carbon emissions of machine learning models.
+A beginner-friendly Python project that compares two machine learning models by their accuracy, training time, estimated energy consumption, and estimated carbon emissions.
 
 **Handbook reference:** MP-12.5 — Carbon and Cost Accounting for the Model Lifecycle, Sanjivani University Mini Project Handbook 2026–27.
 
-## 1. Introduction
+## Project overview
 
-Machine learning models need computing power to train and make predictions. This project studies the resources used by different machine learning models.
+This project trains Logistic Regression and Random Forest classifiers on the same Breast Cancer Wisconsin dataset. It measures elapsed training-and-prediction time, evaluates accuracy, and uses CodeCarbon to estimate energy consumption and carbon emissions where the computer supports measurement.
 
-The application runs selected models on the same dataset and records their execution time and, where supported by the measurement tool, estimated energy consumption and carbon emissions. It then compares the results using simple tables and graphs.
+> This is an educational programming project, not a medical diagnostic tool. CodeCarbon values are estimates, not laboratory-grade measurements. Very short runs may produce tiny or unavailable readings.
 
-The goal is to understand that model performance is not the only important factor. Computing cost and efficiency also matter.
+## Objectives
 
-## 2. Problem statement
+- Train and evaluate two basic machine learning models.
+- Compare their accuracy using the same train/test split.
+- Measure elapsed execution time.
+- Estimate energy use and carbon emissions with CodeCarbon.
+- Save results in CSV format and generate comparison charts.
 
-Build a Python-based tool that compares the execution time, estimated energy consumption, and carbon emissions of selected machine learning models trained on the same dataset.
+## Models
 
-## 3. Objectives
+1. Logistic Regression
+2. Random Forest Classifier
 
-- Learn how to train basic machine learning models.
-- Measure model training time.
-- Estimate energy consumption and carbon emissions using CodeCarbon where supported.
-- Compare two or more models using the same dataset and data split.
-- Display the comparison in tables and graphs.
-- Identify which model provides a better balance between predictive performance and resource use.
+## Dataset
 
-## 4. Models used
+The project uses the Breast Cancer Wisconsin dataset built into scikit-learn. It is loaded automatically, so no separate dataset download is required.
 
-Start with these two beginner-friendly models:
-
-1. **Logistic Regression**
-2. **Random Forest Classifier**
-
-Both models will use the same dataset and the same train/test split to make the comparison fair.
-
-## 5. Dataset
-
-Use the **Breast Cancer Wisconsin dataset** available directly through scikit-learn.
-
-This dataset contains numerical measurements of cell nuclei and labels for two classes. It is suitable for a small classification demonstration.
-
-The dataset can be loaded directly in Python, so a separate download is not required.
-
-Note: This is a public educational dataset. The project is a programming exercise, not a medical diagnostic tool.
-
-## 6. Technology stack
+## Technologies
 
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
-| scikit-learn | Dataset and machine learning models |
-| CodeCarbon | Estimate energy and carbon emissions |
-| pandas | Store and compare results |
-| matplotlib | Create graphs |
-| time | Measure execution duration |
-| Jupyter Notebook / Google Colab | Run the experiment |
+| scikit-learn | Dataset, model training, and accuracy evaluation |
+| CodeCarbon | Estimated energy and carbon emissions |
+| pandas | Results table and CSV output |
+| matplotlib | Comparison charts |
 
-## 7. How the project works
-
-```text
-Load the dataset
-       |
-       v
-Split into training and testing data
-       |
-       v
-Run Logistic Regression
-       |
-       v
-Record time, energy and emissions
-       |
-       v
-Run Random Forest
-       |
-       v
-Record time, energy and emissions
-       |
-       v
-Compare model accuracy and resource use
-       |
-       v
-Display tables and graphs
-```
-
-## 8. Implementation steps
-
-### Step 1: Install the libraries
-
-```bash
-pip install scikit-learn codecarbon pandas matplotlib
-```
-
-### Step 2: Load the dataset
-
-Use `load_breast_cancer()` from scikit-learn. Split the data into training and testing sets using `train_test_split()`.
-
-### Step 3: Train the models
-
-Train Logistic Regression and Random Forest using the same training data.
-
-### Step 4: Measure resource use
-
-Use Python's `time` module to record training duration. Use CodeCarbon's `EmissionsTracker` to estimate energy and carbon emissions where the hardware and environment support measurement.
-
-For a fair comparison, run each model under the same conditions. Record the hardware and measurement settings.
-
-### Step 5: Evaluate the models
-
-Use the test data to calculate accuracy. Do not use the test data to train or tune the models.
-
-### Step 6: Compare the results
-
-Create a pandas table and matplotlib graphs to compare:
-- Accuracy
-- Training time
-- Estimated energy consumption
-- Estimated carbon emissions
-
-## 9. Example results table
-
-The following is a blank template. Fill it with actual measurements after running the project.
-
-| Model | Accuracy | Training time (seconds) | Energy (kWh) | Emissions (kg CO2e) |
-|---|---:|---:|---:|---:|
-| Logistic Regression | TBD | TBD | TBD | TBD |
-| Random Forest | TBD | TBD | TBD | TBD |
-
-Energy and emissions measurements can be very small and may be below the tool's measurement resolution. If a value is unavailable or unreliable, report that limitation instead of inventing a number.
-
-## 10. Project folder structure
+## Project structure
 
 ```text
 machine-learning-energy-calculator/
-│
-├── README.md
-├── requirements.txt
 ├── main.py
-├── results/
-│   └── model_comparison.csv
-├── graphs/
-│   └── comparison.png
-└── docs/
-    └── project_details.md
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── results/
+    └── .gitkeep
 ```
 
-## 11. How to run
+After running the program, generated CSV files and charts will also appear in `results/`.
 
-Clone the repository:
+## Installation and usage
+
+### 1. Install Python
+
+Install Python 3.9 or later from https://www.python.org/downloads/.
+
+### 2. Download or clone this repository
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/machine-learning-energy-calculator.git
-```
-
-Move into the project folder:
-
-```bash
 cd machine-learning-energy-calculator
 ```
 
-Install dependencies:
+Alternatively, download the ZIP from GitHub and extract it.
+
+### 3. Create and activate a virtual environment (recommended)
+
+Windows Command Prompt:
 
 ```bash
-pip install -r requirements.txt
+python -m venv venv
+venv\Scripts\activate
 ```
 
-Run the project:
+macOS/Linux:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Run the program
 
 ```bash
 python main.py
 ```
 
-Replace `YOUR-USERNAME` with your GitHub username after creating the repository.
+The first run may take a little longer while libraries initialize. CodeCarbon may need access to local system information to estimate energy use.
 
-## 12. Expected output
+## Output files
 
-After running the program, it should:
+The program saves its output in the `results/` directory:
 
-- Train both machine learning models.
-- Display the accuracy of each model.
-- Display training time.
-- Display estimated energy and emissions when measurable.
-- Save a CSV file containing the comparison.
-- Generate graphs comparing the models.
+- `model_comparison.csv` — combined accuracy, time, energy, and emissions results.
+- `logistic_regression_emissions.csv` — CodeCarbon measurement output for Logistic Regression.
+- `random_forest_emissions.csv` — CodeCarbon measurement output for Random Forest.
+- `training_time_comparison.png` — chart comparing elapsed time.
+- `energy_comparison.png` — chart created when usable energy readings are available.
 
-## 13. Future improvements
+## Results
+
+Run the program and use the actual values in `results/model_comparison.csv`. Do not copy invented or example measurements into your report. Results can vary by computer, operating system, background activity, and measurement support.
+
+| Model | Accuracy | Training time (seconds) | Energy (kWh) | Carbon emissions (kg CO2e) |
+|---|---:|---:|---:|---:|
+| Logistic Regression | Fill after running | Fill after running | Fill after running | Fill after running |
+| Random Forest | Fill after running | Fill after running | Fill after running | Fill after running |
+
+## Limitations
+
+- Energy and emissions are estimates and depend on hardware and measurement support.
+- These experiments are short, so energy readings may be very small or unavailable.
+- Results may vary between runs and computers.
+- The results apply only to the selected dataset, models, and settings; they do not prove that one model is always more efficient.
+
+## Future improvements
 
 - Add more machine learning algorithms.
-- Compare different datasets.
-- Measure prediction time as well as training time.
-- Add a simple Streamlit dashboard.
-- Compare resource usage across different hardware.
-- Add estimated electricity cost using a clearly documented electricity tariff.
+- Compare additional datasets.
+- Measure prediction time separately.
+- Add a dashboard to explore results.
+- Record hardware and software details alongside each experiment.
 
-## 14. Limitations
-
-- Energy and emissions estimates depend on hardware and measurement support.
-- Small experiments may be too short for precise energy measurement.
-- Results can change depending on the computer and background processes.
-- The project compares resource use for the selected dataset and settings only. It does not establish that one model is always more efficient.
-
-## 15. Conclusion
-
-The Machine Learning Energy and Cost Calculator demonstrates how machine learning models can be compared not only by their predictive performance but also by their resource consumption. It provides a simple introduction to efficient and responsible machine learning development.
-
-## 16. Project status
-
-**Status: Initial project documentation.**
-
-The implementation and experimental results should be added after the code has been written and executed. No performance or emissions results are claimed yet.
-
-## 17. Author
+## Author
 
 - Name: Add your name
-- Course: AI & Data Science
+- Course: Add your course
 - University: Sanjivani University
-- GitHub: Add your repository link
+- GitHub: Add your repository URL
